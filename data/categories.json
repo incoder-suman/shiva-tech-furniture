@@ -1,0 +1,479 @@
+{
+ "categories": [
+  {
+   "slug": "presidential-chairs",
+   "name": "Presidential Series",
+   "group": "Seating",
+   "description": "Premium high-back and mid-back chairs for director cabins and senior management offices.",
+   "count": 47,
+   "image": "assets/images/products/presidential-chairs/aof-143.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "ceo",
+   "name": "CEO Series",
+   "group": "Seating",
+   "description": "Statement leadership chairs for CEO cabins and boardrooms.",
+   "count": 24,
+   "image": "assets/images/products/ceo/aof-201.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "executive",
+   "name": "Executive Series",
+   "group": "Seating",
+   "description": "Executive chairs for managers' cabins, meeting rooms and professional workspaces.",
+   "count": 47,
+   "image": "assets/images/products/executive/aof-342.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "manager",
+   "name": "Manager Series",
+   "group": "Seating",
+   "description": "Comfortable everyday chairs for managers and team leads.",
+   "count": 19,
+   "image": "assets/images/products/manager/aof-401.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "mesh",
+   "name": "Mesh Series",
+   "group": "Seating",
+   "description": "Breathable mesh-back chairs for long working hours.",
+   "count": 78,
+   "image": "assets/images/products/mesh/aof-505.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "visitor",
+   "name": "Visitor Series",
+   "group": "Seating",
+   "description": "Visitor and guest chairs for cabins, receptions and meeting rooms.",
+   "count": 17,
+   "image": "assets/images/products/visitor/aof-601.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "workstation-chairs",
+   "name": "Workstation Series",
+   "group": "Seating",
+   "description": "Task chairs for open-plan workstations and operational teams.",
+   "count": 11,
+   "image": "assets/images/products/workstation-chairs/aof-702.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "institutional",
+   "name": "Institutional Series",
+   "group": "Seating",
+   "description": "Classroom chairs, writing-pad chairs and student desk-bench units.",
+   "count": 29,
+   "image": "assets/images/products/institutional/aof-802.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "cafeteria",
+   "name": "Cafeteria Series",
+   "group": "Seating",
+   "description": "Cafeteria chairs, stools and tables for canteens, cafés and break-out areas.",
+   "count": 73,
+   "image": "assets/images/products/cafeteria/aof-943.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "auditorium",
+   "name": "Auditorium Series",
+   "group": "Seating",
+   "description": "Auditorium and theatre seating for halls and seminar rooms.",
+   "count": 13,
+   "image": "assets/images/products/auditorium/audi-2.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "sofa",
+   "name": "Sofa Series",
+   "group": "Lounge & Reception",
+   "description": "Office sofas and lounge sets for receptions, cabins and waiting lounges.",
+   "count": 35,
+   "image": "assets/images/products/sofa/sofa-cardo-2.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "waiting",
+   "name": "Waiting Seating",
+   "group": "Lounge & Reception",
+   "description": "Multi-seater beam seating for receptions, hospitals, banks and public areas.",
+   "count": 19,
+   "image": "assets/images/products/waiting/magna-3.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "centre-tables",
+   "name": "Centre Table Series",
+   "group": "Lounge & Reception",
+   "description": "Centre tables for lounges, receptions and cabins.",
+   "count": 15,
+   "image": "assets/images/products/centre-tables/centre-ultima.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "modular-workstations",
+   "name": "Modular Workstation Series",
+   "group": "Desking & Workstations",
+   "description": "Modular workstation layouts for open-plan offices.",
+   "count": 39,
+   "image": "assets/images/products/modular-workstations/cubic-15.webp",
+   "imagePhoto": true
+  },
+  {
+   "slug": "presidential-tables",
+   "name": "Presidential Table Series",
+   "group": "Desking & Workstations",
+   "description": "Executive and director tables in multiple sizes.",
+   "count": 23,
+   "image": "assets/images/products/presidential-tables/deluxe-2.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "conference",
+   "name": "Conference Series",
+   "group": "Desking & Workstations",
+   "description": "Conference and meeting tables for boardrooms and meeting rooms.",
+   "count": 17,
+   "image": "assets/images/products/conference/conf-02.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "reception",
+   "name": "Reception Series",
+   "group": "Desking & Workstations",
+   "description": "Reception desks that create a confident first impression.",
+   "count": 8,
+   "image": "assets/images/products/reception/recp-2.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "computer",
+   "name": "Computer Series",
+   "group": "Desking & Workstations",
+   "description": "Computer desks for offices, institutions and home offices.",
+   "count": 9,
+   "image": "assets/images/products/computer/computer-desk-3.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "laboratory",
+   "name": "Laboratory Series",
+   "group": "Desking & Workstations",
+   "description": "Laboratory desks with island and wall-side configurations.",
+   "count": 2,
+   "image": "assets/images/products/laboratory/laboratory-desk-1.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "storage",
+   "name": "Storage Series",
+   "group": "Storage",
+   "description": "Laminated storage cabinets, overhead units and pedestals.",
+   "count": 22,
+   "image": "assets/images/products/storage/storage-2.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "metal-storage",
+   "name": "Metal Storage Series",
+   "group": "Storage",
+   "description": "Steel almirahs, filing cabinets, lockers and racks.",
+   "count": 22,
+   "image": "assets/images/products/metal-storage/office-almirah-3.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "compactor",
+   "name": "Compactor Series",
+   "group": "Storage",
+   "description": "Mobile compactor storage systems for record rooms and archives.",
+   "count": 6,
+   "image": "assets/images/products/compactor/compactor-3.webp",
+   "imagePhoto": true
+  },
+  {
+   "slug": "hostel",
+   "name": "Hostel Beds",
+   "group": "Institutional & Other",
+   "description": "Metal and laminated hostel beds for hostels and staff accommodation.",
+   "count": 4,
+   "image": "assets/images/products/hostel/hostel-2.webp",
+   "imagePhoto": false
+  },
+  {
+   "slug": "accessories",
+   "name": "Accessories",
+   "group": "Institutional & Other",
+   "description": "Workstation accessories: flip boxes, keyboard trays, CPU trolleys and legs.",
+   "count": 11,
+   "image": "assets/images/products/accessories/flip-box.webp",
+   "imagePhoto": false
+  }
+ ],
+ "finishes": {
+  "laminates": [
+   {
+    "name": "10002 Mangfall Beech",
+    "image": "assets/images/finishes/laminate-10002-mangfall-beech.webp",
+    "color": "#d9ba95"
+   },
+   {
+    "name": "10175 Asian Mapple",
+    "image": "assets/images/finishes/laminate-10175-asian-mapple.webp",
+    "color": "#e7d0b3"
+   },
+   {
+    "name": "11005 Neo Highland Pine",
+    "image": "assets/images/finishes/laminate-11005-neo-highland-pine.webp",
+    "color": "#ebe5d4"
+   },
+   {
+    "name": "10091 Nova Teak",
+    "image": "assets/images/finishes/laminate-10091-nova-teak.webp",
+    "color": "#aa6627"
+   },
+   {
+    "name": "22091 Arctic White",
+    "image": "assets/images/finishes/laminate-22091-arctic-white.webp",
+    "color": "#f0efed"
+   },
+   {
+    "name": "21059 Platinum",
+    "image": "assets/images/finishes/laminate-21059-platinum.webp",
+    "color": "#dbdade"
+   },
+   {
+    "name": "10858 Wenge",
+    "image": "assets/images/finishes/laminate-10858-wenge.webp",
+    "color": "#2e2225"
+   },
+   {
+    "name": "10012 Oxford Cherry",
+    "image": "assets/images/finishes/laminate-10012-oxford-cherry.webp",
+    "color": "#c76128"
+   },
+   {
+    "name": "10699 Mahogany",
+    "image": "assets/images/finishes/laminate-10699-mahogany.webp",
+    "color": "#4c110e"
+   },
+   {
+    "name": "22099 Slate",
+    "image": "assets/images/finishes/laminate-22099-slate.webp",
+    "color": "#504a54"
+   },
+   {
+    "name": "10145 Red Oxford Cherry",
+    "image": "assets/images/finishes/laminate-10145-red-oxford-cherry.webp",
+    "color": "#6e261c"
+   },
+   {
+    "name": "10007 Douglas Pine",
+    "image": "assets/images/finishes/laminate-10007-douglas-pine.webp",
+    "color": "#dac7ad"
+   },
+   {
+    "name": "10036 White Beech",
+    "image": "assets/images/finishes/laminate-10036-white-beech.webp",
+    "color": "#e6ceac"
+   },
+   {
+    "name": "11192 Neo Bavarian Beech",
+    "image": "assets/images/finishes/laminate-11192-neo-bavarian-beech.webp",
+    "color": "#c9a16c"
+   },
+   {
+    "name": "10544 Canadian Walnut",
+    "image": "assets/images/finishes/laminate-10544-canadian-walnut.webp",
+    "color": "#623b22"
+   },
+   {
+    "name": "10031 Fine Oak",
+    "image": "assets/images/finishes/laminate-10031-fine-oak.webp",
+    "color": "#edb278"
+   },
+   {
+    "name": "10848 Straight Walnut DX",
+    "image": "assets/images/finishes/laminate-10848-straight-walnut-dx.webp",
+    "color": "#452b23"
+   },
+   {
+    "name": "10019 Sapelle",
+    "image": "assets/images/finishes/laminate-10019-sapelle.webp",
+    "color": "#70332b"
+   }
+  ],
+  "powderCoats": [
+   {
+    "name": "Black",
+    "image": "assets/images/finishes/powder-black.webp",
+    "color": "#131a22"
+   },
+   {
+    "name": "Ivory",
+    "image": "assets/images/finishes/powder-ivory.webp",
+    "color": "#e9e0c3"
+   },
+   {
+    "name": "White",
+    "image": "assets/images/finishes/powder-white.webp",
+    "color": "#efeff1"
+   },
+   {
+    "name": "Chocolate Brown",
+    "image": "assets/images/finishes/powder-chocolate-brown.webp",
+    "color": "#311919"
+   },
+   {
+    "name": "Moon Grey",
+    "image": "assets/images/finishes/powder-moon-grey.webp",
+    "color": "#c6ccc9"
+   },
+   {
+    "name": "Silver Grey",
+    "image": "assets/images/finishes/powder-silver-grey.webp",
+    "color": "#a0a8b3"
+   },
+   {
+    "name": "Bone Grey",
+    "image": "assets/images/finishes/powder-bone-grey.webp",
+    "color": "#8c909d"
+   },
+   {
+    "name": "D.A. Grey",
+    "image": "assets/images/finishes/powder-d-a-grey.webp",
+    "color": "#515560"
+   }
+  ],
+  "fabrics": [
+   {
+    "name": "Med Blue (F191)",
+    "image": "assets/images/finishes/fabric-med-blue-f191.webp",
+    "color": "#4667aa"
+   },
+   {
+    "name": "Acorn (F128)",
+    "image": "assets/images/finishes/fabric-acorn-f128.webp",
+    "color": "#c5a69d"
+   },
+   {
+    "name": "Caramel (F132)",
+    "image": "assets/images/finishes/fabric-caramel-f132.webp",
+    "color": "#a27b4d"
+   },
+   {
+    "name": "China Sea (MS 407)",
+    "image": "assets/images/finishes/fabric-china-sea-ms-407.webp",
+    "color": "#373f82"
+   },
+   {
+    "name": "Roman Green (MS 440)",
+    "image": "assets/images/finishes/fabric-roman-green-ms-440.webp",
+    "color": "#a19649"
+   },
+   {
+    "name": "Lavender (MS 416)",
+    "image": "assets/images/finishes/fabric-lavender-ms-416.webp",
+    "color": "#92527c"
+   },
+   {
+    "name": "Dago Orange (F181)",
+    "image": "assets/images/finishes/fabric-dago-orange-f181.webp",
+    "color": "#e98340"
+   },
+   {
+    "name": "Spearmint (F102)",
+    "image": "assets/images/finishes/fabric-spearmint-f102.webp",
+    "color": "#34afd0"
+   },
+   {
+    "name": "Flame (F123)",
+    "image": "assets/images/finishes/fabric-flame-f123.webp",
+    "color": "#c2232d"
+   },
+   {
+    "name": "Attenzione (MS 419)",
+    "image": "assets/images/finishes/fabric-attenzione-ms-419.webp",
+    "color": "#892020"
+   },
+   {
+    "name": "Fresco (MS 420)",
+    "image": "assets/images/finishes/fabric-fresco-ms-420.webp",
+    "color": "#e07530"
+   },
+   {
+    "name": "Cinnamon (MS 422)",
+    "image": "assets/images/finishes/fabric-cinnamon-ms-422.webp",
+    "color": "#9d3024"
+   },
+   {
+    "name": "Cream Blue (NE 801)",
+    "image": "assets/images/finishes/fabric-cream-blue-ne-801.webp",
+    "color": "#b8bfc8"
+   },
+   {
+    "name": "Cement Yellow (NE 817)",
+    "image": "assets/images/finishes/fabric-cement-yellow-ne-817.webp",
+    "color": "#c7a862"
+   },
+   {
+    "name": "Beige Pacific Blue (NE 803)",
+    "image": "assets/images/finishes/fabric-beige-pacific-blue-ne-803.webp",
+    "color": "#798397"
+   },
+   {
+    "name": "Salmon (MS 425)",
+    "image": "assets/images/finishes/fabric-salmon-ms-425.webp",
+    "color": "#cd6150"
+   },
+   {
+    "name": "Reflection (MS 438)",
+    "image": "assets/images/finishes/fabric-reflection-ms-438.webp",
+    "color": "#dfc54c"
+   },
+   {
+    "name": "Vesuvus (MS 410)",
+    "image": "assets/images/finishes/fabric-vesuvus-ms-410.webp",
+    "color": "#57bdd6"
+   },
+   {
+    "name": "Gold Blue (NE 821)",
+    "image": "assets/images/finishes/fabric-gold-blue-ne-821.webp",
+    "color": "#889460"
+   },
+   {
+    "name": "Wine Blue (NE 822)",
+    "image": "assets/images/finishes/fabric-wine-blue-ne-822.webp",
+    "color": "#831c33"
+   },
+   {
+    "name": "Blue (NE 824)",
+    "image": "assets/images/finishes/fabric-blue-ne-824.webp",
+    "color": "#016fa5"
+   },
+   {
+    "name": "Granada (MS 452)",
+    "image": "assets/images/finishes/fabric-granada-ms-452.webp",
+    "color": "#696968"
+   },
+   {
+    "name": "Mink (MS 449)",
+    "image": "assets/images/finishes/fabric-mink-ms-449.webp",
+    "color": "#a2959c"
+   },
+   {
+    "name": "Dark Forest (MS 437)",
+    "image": "assets/images/finishes/fabric-dark-forest-ms-437.webp",
+    "color": "#5e4229"
+   }
+  ],
+  "note": "For DX shade, rate will be charged extra."
+ }
+}
