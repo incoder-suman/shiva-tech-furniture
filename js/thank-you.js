@@ -33,7 +33,7 @@
       : "We have opened WhatsApp with your request pre-filled. <strong>Your request is only sent after you press Send in WhatsApp.</strong>") + "</p>" +
     '<div class="thanks__ref">' + e(req.reference) + " <small>Quotation reference</small></div>" +
     '<ol class="thanks__steps">' +
-      "<li>Check that WhatsApp opened a chat with Asian Office Furniture (+91 83185 71467).</li>" +
+      "<li>Check that WhatsApp opened a chat with Asian Office Furniture by Shiva Tech Furniture (" + AOF.business.phoneDisplay + ").</li>" +
       (clipboardMode
         ? "<li>Your product list is long, so we copied the full message. <strong>Paste it into the chat</strong> below the short intro.</li>"
         : "<li>Review the pre-filled message – you can add notes before sending.</li>") +

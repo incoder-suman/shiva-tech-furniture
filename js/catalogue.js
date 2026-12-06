@@ -103,7 +103,7 @@
     });
 
     if (els.title) els.title.textContent = cat ? cat.name : "All Products";
-    document.title = (cat ? cat.name + " – " : "") + "Office Furniture Catalogue | Asian Office Furniture";
+    document.title = (cat ? cat.name + " – " : "") + "Office Furniture Catalogue | Shiva Tech Furniture";
 
     if (cat) {
       els.intro.hidden = false;

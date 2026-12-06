@@ -13,7 +13,7 @@
   var id = (AOF.qs("id") || "").trim().toLowerCase();
 
   function notFound() {
-    document.title = "Product not found | Asian Office Furniture";
+    document.title = "Product not found | Shiva Tech Furniture";
     root.innerHTML = '<div class="empty-state">' + AOF.icon("search") +
       "<h1 class=\"h3\">We couldn't find that product</h1>" +
       "<p>The link may be incomplete or the model may have been renamed. Browse the catalogue or search by model code.</p>" +
@@ -24,9 +24,9 @@
   }
 
   function setMeta(p) {
-    var title = p.name + " " + p.code + " | " + p.categoryName + " | Asian Office Furniture";
+    var title = p.name + " " + p.code + " | " + p.categoryName + " | Shiva Tech Furniture";
     document.title = title;
-    var desc = p.name + " (model " + p.code + ") from the " + p.categoryName + " range of Asian Office Furniture, New Delhi." +
+    var desc = p.name + " (model " + p.code + ") from the " + p.categoryName + " range of Asian Office Furniture by Shiva Tech Furniture, New Delhi." +
       (p.dimensions ? " Size: " + p.dimensions + "." : "") + " Add it to your quotation list and request a quote on WhatsApp.";
     setTag('meta[name="description"]', "content", desc);
     setTag('meta[property="og:title"]', "content", title);
@@ -38,7 +38,7 @@
       "@context": "https://schema.org", "@type": "Product",
       name: p.name + " " + p.code, sku: p.code, mpn: p.code, category: p.categoryName,
       image: [abs], description: p.description,
-      brand: { "@type": "Brand", name: "Asian Office Furniture" }
+      brand: { "@type": "Brand", name: "Shiva Tech Furniture" }
     };
     if (p.dimensions) ld.size = p.dimensions;
     var s = document.createElement("script");
@@ -96,7 +96,7 @@
         '<p class="field__hint" id="pd-in-list" aria-live="polite">' + inListText(inList) + "</p>" +
         '<div class="pd__secondary">' +
           '<a class="btn btn--outline" href="cart.html">' + AOF.icon("clipboard") + "View Quotation List</a>" +
-          '<a class="btn btn--wa" target="_blank" rel="noopener" href="' + AOF.whatsapp.enquiryUrl("Hello Asian Office Furniture, I would like details for " + p.name + " – Model " + p.code + ".") + '">' + AOF.icon("whatsapp", "icon--fill") + "Ask on WhatsApp</a>" +
+          '<a class="btn btn--wa" target="_blank" rel="noopener" href="' + AOF.whatsapp.enquiryUrl(AOF.whatsapp.greeting + "I would like details for " + p.name + " – Model " + p.code + ".") + '">' + AOF.icon("whatsapp", "icon--fill") + "Ask on WhatsApp</a>" +
         "</div>" +
         finishes +
         '<ul class="pd__assure">' +

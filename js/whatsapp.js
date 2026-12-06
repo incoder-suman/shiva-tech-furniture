@@ -7,14 +7,20 @@
   "use strict";
   var AOF = (window.AOF = window.AOF || {});
 
+  // Business details come from js/site-config.js (loaded before this file).
+  var C = window.AOF_CONFIG || {};
   AOF.business = {
-    name: "Asian Office Furniture",
-    whatsapp: "918318571467",          // international format for wa.me (no + or spaces)
-    phoneDisplay: "+91 8318571467",
-    phoneHref: "tel:+918318571467",
-    email: "asian.officefurniture@gmail.com",
-    address: "H. No. 73, Kh. No. 68/1, Ground Floor, Near Govt. School, New Delhi – 110041"
+    name: C.fullName || "Asian Office Furniture by Shiva Tech Furniture",
+    whatsapp: C.whatsapp || "918318571467",   // international format for wa.me (no + or spaces)
+    phoneDisplay: C.phoneDisplay || "+91 8318571467",
+    phoneHref: C.phoneHref || "tel:+918318571467",
+    email: C.email || "asian.officefurniture@gmail.com",
+    address: (C.addressLines || []).join(" "),
+    contactPerson: C.contactPerson || "",
+    website: C.website || ""
   };
+  var BRAND_LINE = "*ASIAN OFFICE FURNITURE by SHIVA TECH FURNITURE*";
+  var GREETING = "Hello Asian Office Furniture (Shiva Tech Furniture), ";
 
   // Encoded-URL length thresholds. Very long wa.me links can be truncated by
   // some phones/browsers, so we progressively shorten the message.
@@ -43,7 +49,7 @@
   function cleanMultiline(v) { return String(v == null ? "" : v).replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim(); }
 
   function header(ref) {
-    return ["*ASIAN OFFICE FURNITURE*", "*NEW QUOTATION REQUEST*", "", "Quotation Reference: *" + ref + "*", ""];
+    return [BRAND_LINE, "*NEW QUOTATION REQUEST*", "", "Quotation Reference: *" + ref + "*", ""];
   }
 
   function customerLines(c) {
@@ -109,7 +115,7 @@
     if (url.length <= LIMIT_COMPACT) return { reference: ref, message: compact, url: url, mode: "compact" };
 
     var intro = [
-      "*ASIAN OFFICE FURNITURE*", "*NEW QUOTATION REQUEST*", "",
+      BRAND_LINE, "*NEW QUOTATION REQUEST*", "",
       "Quotation Reference: *" + ref + "*",
       "Name: " + clean(customer.name) + " | Company: " + clean(customer.company),
       "Products: " + items.length + " | Delivery City: " + clean(customer.city), "",
@@ -140,13 +146,15 @@
   }
 
   AOF.whatsapp = {
+    greeting: GREETING,
+    brandLine: BRAND_LINE,
     generateReference: generateReference,
     buildMessage: buildMessage,
     prepareQuotation: prepareQuotation,
     chatUrl: chatUrl,
     copyText: copyText,
     enquiryUrl: function (text) {
-      return chatUrl(text || "Hello Asian Office Furniture, I would like to enquire about your office furniture range.");
+      return chatUrl(text || GREETING + "I would like to enquire about your office furniture range.");
     }
   };
 })();

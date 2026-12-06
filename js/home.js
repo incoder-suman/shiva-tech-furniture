@@ -12,7 +12,7 @@
   function categoryCard(c) {
     return '<a class="cat-card reveal" href="' + AOF.categoryUrl(c.slug) + '">' +
       '<div class="cat-card__media' + (c.imagePhoto ? " cat-card__media--photo" : "") + '">' +
-        '<img src="' + e(c.image) + '" alt="' + e(c.name) + ' from Asian Office Furniture" loading="lazy" decoding="async" width="400" height="300">' +
+        '<img src="' + e(c.image) + '" alt="' + e(c.name) + ' from Shiva Tech Furniture" loading="lazy" decoding="async" width="400" height="300">' +
       "</div>" +
       '<div class="cat-card__body"><div><h3>' + e(c.name) + "</h3><span>" + c.count + " models</span></div>" +
         '<span class="cat-card__arrow">' + AOF.icon("arrow-right") + "</span></div>" +

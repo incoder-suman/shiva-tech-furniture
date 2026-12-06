@@ -4,5 +4,4 @@ Disallow: /cart.html
 Disallow: /checkout.html
 Disallow: /thank-you.html
 
-# PLACEHOLDER DOMAIN: replace with the live domain
-Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
+Sitemap: https://www.shivatechfurniture.in/sitemap.xml

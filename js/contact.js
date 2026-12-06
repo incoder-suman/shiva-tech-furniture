@@ -26,7 +26,7 @@
     if (ok.indexOf(false) !== -1) { form.querySelector(".has-error input, .has-error textarea").focus(); return; }
 
     var text = [
-      "*ASIAN OFFICE FURNITURE*", "*NEW ENQUIRY*", "",
+      AOF.whatsapp.brandLine, "*NEW ENQUIRY*", "",
       "Name: " + name,
       "Mobile: +91 " + mobile.slice(0, 5) + " " + mobile.slice(5),
       f.company.value.trim() ? "Company: " + f.company.value.trim() : "",

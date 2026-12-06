@@ -64,7 +64,7 @@
           '<a class="btn btn--outline btn--block" href="products.html">Add more products</a>' +
         "</div>" +
         '<div class="help-card"><strong>Need help choosing?</strong>Share your floor plan or requirement and we will suggest suitable models.' +
-          '<br><a href="' + AOF.whatsapp.enquiryUrl("Hello Asian Office Furniture, I need help choosing furniture for my workspace.") + '" target="_blank" rel="noopener">' + AOF.icon("whatsapp", "icon--fill") + "Talk to us on WhatsApp</a></div>" +
+          '<br><a href="' + AOF.whatsapp.enquiryUrl(AOF.whatsapp.greeting + "I need help choosing furniture for my workspace.") + '" target="_blank" rel="noopener">' + AOF.icon("whatsapp", "icon--fill") + "Talk to us on WhatsApp</a></div>" +
       "</aside>" +
     "</div>";
   }

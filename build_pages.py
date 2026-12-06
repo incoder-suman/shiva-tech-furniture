@@ -3,18 +3,27 @@
 import json, os, html
 from urllib.parse import quote
 
-ROOT = r"C:\Users\suman\Desktop\shiva tech furniture"
-SITE = "https://YOUR-DOMAIN.com"   # PLACEHOLDER: replace with the live domain (see README)
-WA = "918318571467"
-PHONE_DISPLAY = "+91 83185 71467"
-PHONE_HREF = "tel:+918318571467"
-EMAIL = "asian.officefurniture@gmail.com"
-ADDRESS_LINES = ["H. No. 73, Kh. No. 68/1, Ground Floor,", "Near Govt. School,", "New Delhi – 110041"]
+ROOT = os.path.dirname(os.path.abspath(__file__))
+
+# Business details live in ONE place: js/site-config.js (also used by the browser).
+_cfg_src = open(os.path.join(ROOT, "js", "site-config.js"), encoding="utf-8").read()
+CFG = json.loads(_cfg_src[_cfg_src.index("{"):_cfg_src.rindex("}") + 1])
+
+SITE = CFG["siteUrl"]
+WA = CFG["whatsapp"]
+PHONE_DISPLAY = CFG["phoneDisplay"]
+PHONE_HREF = CFG["phoneHref"]
+EMAIL = CFG["email"]
+ADDRESS_LINES = CFG["addressLines"]
 ADDRESS = " ".join(ADDRESS_LINES)
-MAPS = "https://www.google.com/maps/search/?api=1&query=" + quote("H. No. 73, Kh. No. 68/1, Near Govt. School, New Delhi 110041")
-LOGO = "assets/images/logo/asian-office-furniture-logo@2x.webp"
-LOGO_PNG = "assets/images/logo/asian-office-furniture-logo@2x.png"
-VERSION = "1.0.0"
+MAPS = "https://www.google.com/maps/search/?api=1&query=" + quote(f'{CFG["streetAddress"]}, {CFG["locality"]}, {CFG["city"]} {CFG["postalCode"]}')
+LOGO = CFG["logo"]
+FULL = CFG["fullName"]          # Asian Office Furniture by Shiva Tech Furniture
+BRAND = CFG["brand"]            # Shiva Tech Furniture
+TAGLINE = CFG["tagline"]        # Better Furniture Better Life
+PERSON = CFG["contactPerson"]
+ROLE = CFG["designation"]
+VERSION = "2.0.0"
 
 cats = json.load(open(os.path.join(ROOT, "data", "categories.json"), encoding="utf-8"))["categories"]
 products = json.load(open(os.path.join(ROOT, "data", "products.json"), encoding="utf-8"))
@@ -24,7 +33,7 @@ N_SERIES = len(cats)
 
 def e(s): return html.escape(str(s), quote=True)
 def wa(text=None):
-    t = text or "Hello Asian Office Furniture, I would like to enquire about your office furniture range."
+    t = text or "Hello Asian Office Furniture (Shiva Tech Furniture), I would like to enquire about your office furniture range."
     return f"https://wa.me/{WA}?text={quote(t)}"
 def icon(name, cls=""):
     return f'<svg class="icon{(" " + cls) if cls else ""}" aria-hidden="true"><use href="#i-{name}"></use></svg>'
@@ -71,6 +80,8 @@ ICONS = {
  "send": '<path d="m22 2-7 20-4-9-9-4ZM22 2 11 13"/>',
  "clock": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
  "workstation": '<path d="M2 10h20M4 10v10M20 10v10M8 10V4h8v6M10 14h4"/>',
+ "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ "globe": '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/>',
  "archive": '<rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/>',
 }
 WA_PATH = ('<path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4ZM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.7-.2-.4A9.9 9.9 0 0 1 12 2.1a9.8 9.8 0 0 1 7 2.9 9.8 9.8 0 0 1 2.9 7c0 5.4-4.4 9.8-9.9 9.8Zm8.4-18.3A11.8 11.8 0 0 0 12 0C5.5 0 .2 5.3.2 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7 1 3.7 1.5 5.7 1.5 6.5 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4Z"/>')
@@ -104,23 +115,30 @@ def mega():
             f'<a class="link-arrow" href="products.html">View all {N_PRODUCTS}+ products{icon("arrow-right")}</a></div>')
     return f'<div class="mega" id="mega-products">{html_cols}{feat}</div>'
 
+def logo(cls="", lazy=False):
+    """Official logo as an image. If the file is missing, a plain text name is shown instead."""
+    return (f'<img class="brand__logo" src="{LOGO}" alt="{e(FULL)}" height="56"{" loading=lazy" if lazy else ""} '
+            f'onerror="this.parentNode.classList.add(\'brand--text\')">'
+            f'<span class="brand__fallback" aria-hidden="true"><span class="brand__name">SHIVA TECH <span>FURNITURE</span></span>'
+            f'<span class="brand__tag">Asian Office Furniture</span></span>')
+
 NAV = [("index.html", "Home"), ("about.html", "About Us"), ("products.html", "Products"),
-       (cat_url("modular-workstations"), "Workstations"), ("contact.html", "Contact")]
+       ("index.html#categories", "Categories"), ("contact.html", "Contact")]
 
 def header(active):
     items = ""
     for href, label in NAV:
         cur = ' aria-current="page"' if href == active else ""
-        if label == "Products":
-            items += (f'<li class="nav__item--dropdown"><a class="nav__link" href="products.html" data-mega-toggle aria-haspopup="true" aria-expanded="false"{cur}>'
-                      f'Products{icon("chevron-down")}</a>{mega()}</li>')
+        if label == "Categories":
+            items += (f'<li class="nav__item--dropdown"><a class="nav__link" href="{href}" data-mega-toggle aria-haspopup="true" aria-expanded="false">'
+                      f'Categories{icon("chevron-down")}</a>{mega()}</li>')
         else:
             items += f'<li><a class="nav__link" href="{href}"{cur}>{label}</a></li>'
     drawer_cats = "".join(f'<li><a href="{cat_url(c["slug"])}">{e(c["name"])}</a></li>' for c in cats)
     return f'''<a class="skip-link" href="#main">Skip to main content</a>
 <div class="topbar">
   <div class="container topbar__inner">
-    <p class="topbar__note">Office, institutional &amp; commercial furniture · New Delhi</p>
+    <p class="topbar__note"><strong>{e(TAGLINE)}</strong> · All kinds of office furniture manufacturer · West Delhi</p>
     <ul class="topbar__list">
       <li><a href="{PHONE_HREF}">{icon("phone")}{PHONE_DISPLAY}</a></li>
       <li><a href="mailto:{EMAIL}">{icon("mail")}{EMAIL}</a></li>
@@ -129,36 +147,34 @@ def header(active):
 </div>
 <header class="site-header">
   <div class="container header__inner">
-    <a class="brand" href="index.html" aria-label="Asian Office Furniture – home">
-      <img class="brand__mark" src="{LOGO}" alt="" width="46" height="46">
-      <span class="brand__text"><span class="brand__name">ASIAN <span>OFFICE</span> FURNITURE</span><span class="brand__tag">Workspace furniture solutions</span></span>
-    </a>
+    <a class="brand" href="index.html" aria-label="{e(FULL)} – home">{logo()}</a>
     <nav class="nav" aria-label="Main">
       <ul class="nav__list">{items}</ul>
     </nav>
     <div class="header__actions">
-      <a class="quote-link" href="cart.html" data-quote-label aria-label="My quotation list">{icon("clipboard")}<span class="quote-link__label">Quote List</span><span class="quote-count" data-quote-count data-count="0">0</span></a>
-      <a class="btn btn--wa header__wa" href="{wa()}" target="_blank" rel="noopener">{icon("whatsapp", "icon--fill")}<span class="header__wa-label">WhatsApp</span></a>
+      <a class="quote-link" href="cart.html" data-quote-label aria-label="My quotation list">{icon("clipboard")}<span class="quote-link__label">My Quotation</span><span class="quote-count" data-quote-count data-count="0">0</span></a>
+      <a class="btn btn--wa header__wa" href="{wa()}" target="_blank" rel="noopener">{icon("whatsapp", "icon--fill")}<span class="header__wa-label">WhatsApp Enquiry</span></a>
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">{icon("menu")}</button>
     </div>
   </div>
 </header>
 <aside class="drawer" id="mobile-drawer" aria-label="Mobile menu" aria-hidden="true" inert>
   <div class="drawer__head">
-    <a class="brand" href="index.html"><img class="brand__mark" src="{LOGO}" alt="" width="40" height="40"><span class="brand__text"><span class="brand__name">ASIAN <span>OFFICE</span> FURNITURE</span></span></a>
+    <a class="brand brand--drawer" href="index.html" aria-label="{e(FULL)} – home">{logo()}</a>
     <button class="drawer__close" type="button" data-drawer-close aria-label="Close menu">{icon("close")}</button>
   </div>
   <ul class="drawer__nav">
     <li><a href="index.html">Home</a></li>
     <li><a href="about.html">About Us</a></li>
-    <li><details><summary>Product categories {icon("chevron-down")}</summary><ul class="drawer__sub"><li><a href="products.html"><strong>All products</strong></a></li>{drawer_cats}</ul></details></li>
-    <li><a href="cart.html">My Quotation List <span class="quote-count" data-quote-count data-count="0">0</span></a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><details><summary>Categories {icon("chevron-down")}</summary><ul class="drawer__sub"><li><a href="products.html"><strong>All products</strong></a></li>{drawer_cats}</ul></details></li>
+    <li><a href="cart.html">My Quotation <span class="quote-count" data-quote-count data-count="0">0</span></a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
   <div class="drawer__foot">
-    <a class="btn btn--wa btn--block" href="{wa()}" target="_blank" rel="noopener">{icon("whatsapp", "icon--fill")}Chat on WhatsApp</a>
+    <a class="btn btn--wa btn--block" href="{wa()}" target="_blank" rel="noopener">{icon("whatsapp", "icon--fill")}WhatsApp Enquiry</a>
     <a class="btn btn--outline btn--block" href="{PHONE_HREF}">{icon("phone")}Call {PHONE_DISPLAY}</a>
-    <div class="drawer__contact"><span>{EMAIL}</span><span>New Delhi – 110041</span></div>
+    <div class="drawer__contact"><strong>{e(PERSON)}</strong><span>{e(ROLE)}</span><span>{EMAIL}</span><span>West Delhi, New Delhi – 110041</span></div>
   </div>
 </aside>
 <div class="drawer-backdrop" data-drawer-close></div>'''
@@ -170,17 +186,21 @@ def footer():
   <div class="container">
     <div class="footer__grid">
       <div class="footer__brand">
-        <a class="brand" href="index.html"><img class="brand__mark" src="{LOGO}" alt="" width="46" height="46" loading="lazy"><span class="brand__text"><span class="brand__name">ASIAN <span>OFFICE</span> FURNITURE</span></span></a>
-        <p>Office furniture for corporate offices, institutions and commercial workspaces – seating, workstations, tables, storage and more. Browse the catalogue and request a quotation on WhatsApp.</p>
-        <a class="btn btn--wa btn--sm" href="{wa()}" target="_blank" rel="noopener">{icon("whatsapp", "icon--fill")}Chat on WhatsApp</a>
+        <a class="brand footer__logo" href="index.html" aria-label="{e(FULL)} – home">{logo(lazy=True)}</a>
+        <p class="footer__name">SHIVA TECH FURNITURE</p>
+        <p class="footer__sub">Asian Office Furniture</p>
+        <p class="footer__tagline">“{e(TAGLINE)}”</p>
+        <p class="footer__about">All kinds of office furniture – seating, workstations, tables, storage and more – for corporate offices, institutions and commercial workspaces.</p>
+        <a class="btn btn--wa btn--sm" href="{wa()}" target="_blank" rel="noopener">{icon("whatsapp", "icon--fill")}WhatsApp Enquiry</a>
       </div>
       <div>
         <h2 class="footer__title">Quick links</h2>
         <ul class="footer__list">
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About Us</a></li>
-          <li><a href="products.html">All Products</a></li>
-          <li><a href="cart.html">My Quotation List</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="index.html#categories">Categories</a></li>
+          <li><a href="cart.html">My Quotation</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
@@ -191,34 +211,36 @@ def footer():
       <div>
         <h2 class="footer__title">Contact</h2>
         <ul class="footer__contact">
-          <li>{icon("map-pin")}<address style="font-style:normal">{"<br>".join(e(l) for l in ADDRESS_LINES)}</address></li>
-          <li>{icon("phone")}<a href="{PHONE_HREF}">{PHONE_DISPLAY}</a></li>
-          <li>{icon("whatsapp", "icon--fill")}<a href="{wa()}" target="_blank" rel="noopener">WhatsApp {PHONE_DISPLAY}</a></li>
-          <li>{icon("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li>
+          <li>{icon("user")}<span><strong>{e(PERSON)}</strong><small>{e(ROLE)}</small></span></li>
+          <li>{icon("phone")}<span><small>Phone</small><a href="{PHONE_HREF}">{CFG["mobile"]}</a></span></li>
+          <li>{icon("mail")}<span><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></span></li>
+          <li>{icon("map-pin")}<span><small>Address</small><address>{"<br>".join(e(l) for l in ADDRESS_LINES)}</address></span></li>
+          <li>{icon("globe")}<span><small>Website</small><a href="{SITE}/">{e(CFG["website"])}</a></span></li>
         </ul>
       </div>
     </div>
     <div class="footer__bottom">
-      <span>© <span data-year>2026</span> Asian Office Furniture. All rights reserved.</span>
+      <span>© <span data-year>2026</span> Asian Office Furniture by Shiva Tech Furniture. All rights reserved.</span>
       <span>Prices are shared on request · No online payments</span>
     </div>
   </div>
 </footer>
-<a class="wa-float" href="{wa()}" target="_blank" rel="noopener" aria-label="Chat with Asian Office Furniture on WhatsApp">{icon("whatsapp", "icon--fill")}</a>
+<a class="wa-float" href="{wa()}" target="_blank" rel="noopener" aria-label="WhatsApp enquiry – Asian Office Furniture by Shiva Tech Furniture">{icon("whatsapp", "icon--fill")}</a>
 <div class="mobile-bar">
-  <a class="btn btn--outline" href="cart.html">{icon("clipboard")}Quote List <span class="quote-count" data-quote-count data-count="0">0</span></a>
+  <a class="btn btn--outline" href="cart.html">{icon("clipboard")}My Quotation <span class="quote-count" data-quote-count data-count="0">0</span></a>
   <a class="btn btn--wa" href="{wa()}" target="_blank" rel="noopener">{icon("whatsapp", "icon--fill")}WhatsApp</a>
 </div>'''
 
 ORG_LD = {
     "@context": "https://schema.org", "@type": "FurnitureStore",
-    "name": "Asian Office Furniture", "url": SITE + "/",
-    "logo": SITE + "/" + LOGO_PNG, "image": SITE + "/assets/images/og-image.jpg",
-    "email": EMAIL, "telephone": "+91-8318571467",
-    "address": {"@type": "PostalAddress", "streetAddress": "H. No. 73, Kh. No. 68/1, Ground Floor, Near Govt. School",
-                "addressLocality": "New Delhi", "postalCode": "110041", "addressRegion": "Delhi", "addressCountry": "IN"},
-    "contactPoint": {"@type": "ContactPoint", "telephone": "+91-8318571467", "contactType": "sales",
-                     "availableLanguage": ["English", "Hindi"]},
+    "name": FULL, "alternateName": [BRAND, CFG["business"]], "slogan": TAGLINE,
+    "description": CFG["description"], "url": SITE + "/",
+    "logo": SITE + "/" + LOGO, "image": SITE + "/assets/images/og-image.jpg",
+    "email": EMAIL, "telephone": "+91-" + CFG["mobile"],
+    "address": {"@type": "PostalAddress", "streetAddress": CFG["streetAddress"],
+                "addressLocality": CFG["city"], "postalCode": CFG["postalCode"], "addressRegion": "Delhi", "addressCountry": "IN"},
+    "contactPoint": {"@type": "ContactPoint", "telephone": "+91-" + CFG["mobile"], "contactType": "sales",
+                     "name": PERSON, "availableLanguage": ["English", "Hindi"]},
 }
 
 def page(fname, title, desc, body, scripts, css=(), active=None, noindex=False, og_type="website", extra_head=""):
@@ -234,11 +256,10 @@ def page(fname, title, desc, body, scripts, css=(), active=None, noindex=False, 
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 {robots}
-<!-- PLACEHOLDER DOMAIN: replace https://YOUR-DOMAIN.com with the live domain before launch (see README) -->
 <link rel="canonical" href="{canonical}">
-<meta name="theme-color" content="#07518C">
+<meta name="theme-color" content="#1290D3">
 <meta property="og:type" content="{og_type}">
-<meta property="og:site_name" content="Asian Office Furniture">
+<meta property="og:site_name" content="{e(FULL)}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canonical}">
@@ -251,7 +272,8 @@ def page(fname, title, desc, body, scripts, css=(), active=None, noindex=False, 
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap">
+<link rel="preload" as="image" href="{LOGO}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap">
 {css_links}
 {extra_head}<script type="application/ld+json">{json.dumps(ORG_LD, ensure_ascii=False)}</script>
 </head>
@@ -262,6 +284,7 @@ def page(fname, title, desc, body, scripts, css=(), active=None, noindex=False, 
 {body}
 </main>
 {footer()}
+<script src="js/site-config.js?v={VERSION}" defer></script>
 <script src="js/data.js?v={VERSION}" defer></script>
 <script src="js/cart.js?v={VERSION}" defer></script>
 <script src="js/whatsapp.js?v={VERSION}" defer></script>
@@ -294,8 +317,8 @@ def cta_band(title="Planning Your Workspace? Let’s Find the Right Furniture So
         <p>{text}</p>
       </div>
       <div class="cta-band__actions">
-        <a class="btn btn--accent btn--lg" href="products.html">{icon("grid")}Explore Our Collection</a>
-        <a class="btn btn--ghost-light btn--lg" href="{wa("Hello Asian Office Furniture, I am planning a workspace and would like help choosing furniture.")}" target="_blank" rel="noopener">{icon("whatsapp", "icon--fill")}Discuss on WhatsApp</a>
+        <a class="btn btn--light btn--lg" href="products.html">{icon("grid")}Explore Our Collection</a>
+        <a class="btn btn--ghost-light btn--lg" href="{wa("Hello Asian Office Furniture (Shiva Tech Furniture), I am planning a workspace and would like help choosing furniture.")}" target="_blank" rel="noopener">{icon("whatsapp", "icon--fill")}Discuss on WhatsApp</a>
       </div>
     </div>
   </div>
@@ -319,7 +342,7 @@ def industries_section():
       <div class="section-head__text">
         <span class="eyebrow">Industries we serve</span>
         <h2>Furniture for every kind of workplace</h2>
-        <p style="color:#a9bfd3">Our range covers the spaces where people work, learn, meet and wait.</p>
+        <p class="on-dark">Our range covers the spaces where people work, learn, meet and wait.</p>
       </div>
       <a class="btn btn--ghost-light" href="products.html">Browse all categories{icon("arrow-right")}</a>
     </div>
@@ -348,6 +371,18 @@ def process_section(muted=True):
   </div>
 </section>'''
 
+def person_card(extra_cls=""):
+    initials = "".join(w[0] for w in PERSON.split()[:3:2])
+    return f'''<div class="person-card{(" " + extra_cls) if extra_cls else ""}">
+        <div class="person-card__head"><span class="person-card__avatar" aria-hidden="true">{initials}</span>
+          <div><span class="person-card__label">Your point of contact</span><strong>{e(PERSON)}</strong><span>{e(ROLE)}</span></div></div>
+        <div class="person-card__links">
+          <a href="{PHONE_HREF}">{icon("phone")}{CFG["mobile"]}</a>
+          <a href="mailto:{EMAIL}">{icon("mail")}{EMAIL}</a>
+        </div>
+        <a class="btn btn--wa btn--block" href="{wa()}" target="_blank" rel="noopener">{icon("whatsapp", "icon--fill")}WhatsApp Enquiry</a>
+      </div>'''
+
 # ------------------------------------------------------------------ pages
 def home():
     series = ["presidential-chairs", "ceo", "executive", "mesh", "visitor", "cafeteria", "auditorium", "sofa",
@@ -365,9 +400,10 @@ def home():
     body = f'''<section class="hero">
   <div class="container hero__grid">
     <div class="hero__content">
-      <span class="eyebrow">Asian Office Furniture · New Delhi</span>
-      <h1>Creating Better Workspaces with <em>Quality Office Furniture.</em></h1>
-      <p class="lead">Discover thoughtfully designed office furniture solutions for modern workplaces, institutions and commercial environments.</p>
+      <span class="eyebrow">Asian Office Furniture by Shiva Tech Furniture</span>
+      <h1>Better Furniture. <em>Better Life.</em></h1>
+      <p class="hero__sub">Complete Office Furniture Solutions for Modern Workspaces.</p>
+      <p class="lead">Explore a wide range of office chairs, executive furniture, workstations, conference tables, storage solutions and more from Asian Office Furniture by Shiva Tech Furniture.</p>
       <div class="hero__actions">
         <a class="btn btn--primary btn--lg" href="products.html">{icon("grid")}Explore Our Collection</a>
         <a class="btn btn--accent btn--lg" href="cart.html">{icon("clipboard")}Request a Quotation</a>
@@ -396,9 +432,9 @@ def home():
       <div class="media-stack__label">{N_SERIES} series<small>One catalogue</small></div>
     </div>
     <div class="reveal">
-      <span class="eyebrow">About Asian Office Furniture</span>
+      <span class="eyebrow">About Shiva Tech Furniture</span>
       <h2>Office furniture for the way your team works</h2>
-      <p class="lead">Asian Office Furniture is a New Delhi-based office furniture business supplying seating, workstations, tables, lounge and storage furniture for offices, institutions and commercial spaces.</p>
+      <p class="lead">Asian Office Furniture by Shiva Tech Furniture is a West Delhi manufacturer of all kinds of office furniture – seating, workstations, tables, lounge and storage – for offices, institutions and commercial spaces.</p>
       <ul class="check-list">
         <li>{icon("check")}<span><strong>A wide, organised range.</strong> Presidential and executive chairs, mesh and visitor seating, modular workstations, conference tables, sofas and storage.</span></li>
         <li>{icon("check")}<span><strong>Built around your requirement.</strong> Finishes, sizes and quantities are confirmed with you before the quotation.</span></li>
@@ -479,7 +515,7 @@ def home():
 
 {process_section()}
 {cta_band()}'''
-    page("index.html", "Asian Office Furniture | Office Chairs, Workstations & Office Furniture in New Delhi",
+    page("index.html", "Asian Office Furniture by Shiva Tech Furniture | Office Furniture Manufacturer, New Delhi",
          f"Browse {N_PRODUCTS}+ office furniture models – executive chairs, mesh chairs, modular workstations, conference tables, sofas and storage. Build a quotation list and request a quote on WhatsApp.",
          body, ["home.js"], active="index.html")
 
@@ -494,15 +530,15 @@ def about():
         ("archive", "Storage solutions", ["storage", "metal-storage", "compactor"]),
         ("layers", "Hostel & accessories", ["hostel", "accessories"]),
     ])
-    body = page_hero("About Asian Office Furniture",
-                     "Office furniture for corporate offices, institutions and commercial workspaces – from a single chair to a complete floor.",
+    body = page_hero("About Shiva Tech Furniture",
+                     "Asian Office Furniture by Shiva Tech Furniture – all kinds of office furniture for corporate offices, institutions and commercial workspaces. Better Furniture, Better Life.",
                      [("Home", "index.html"), ("About Us", None)]) + f'''
 <section class="section">
   <div class="container split">
     <div class="reveal">
       <span class="eyebrow">Who we are</span>
       <h2>Helping you furnish better workspaces</h2>
-      <p class="lead">Asian Office Furniture supplies office furniture from New Delhi for workplaces that need comfortable seating, practical desking and organised storage.</p>
+      <p class="lead">Shiva Tech Furniture manufactures all kinds of office furniture under the Asian Office Furniture name, from West Delhi, for workplaces that need comfortable seating, practical desking and organised storage.</p>
       <p>Our catalogue brings together {N_PRODUCTS}+ models across {N_SERIES} series – from presidential and executive chairs to modular workstations, conference tables, sofas, cafeteria furniture, auditorium seating, steel storage and compactors. Each product carries a model code, so you can shortlist exactly what you need and discuss it with our team.</p>
       <p>Rather than fixed online prices, we prepare a quotation for your specific requirement – quantity, finishes, sizes and delivery location – so you receive information that is relevant to your project.</p>
       <div class="hero__actions" style="margin-top:28px">
@@ -541,7 +577,7 @@ def about():
         <li>{icon("check")}<span><strong>Confirm finishes and sizes.</strong> Laminate, fabric and powder-coat options are discussed with you.</span></li>
         <li>{icon("check")}<span><strong>Share a clear quotation.</strong> Pricing, availability and delivery details for your exact list.</span></li>
       </ul>
-      <a class="btn btn--wa" href="{wa()}" target="_blank" rel="noopener">{icon("whatsapp", "icon--fill")}Talk to our team</a>
+      {person_card()}
     </div>
     <div class="media-stack reveal">
       <div class="media-stack__main"><img src="assets/images/banners/lounge-cabin.webp" alt="Office cabin with lounge seating" width="818" height="1064" loading="lazy"></div>
@@ -553,8 +589,8 @@ def about():
 {industries_section()}
 {process_section(muted=False)}
 {cta_band()}'''
-    page("about.html", "About Us | Asian Office Furniture, New Delhi",
-         "Asian Office Furniture supplies office chairs, modular workstations, tables, sofas and storage for offices, institutions and commercial spaces from New Delhi.",
+    page("about.html", "About Us | Asian Office Furniture by Shiva Tech Furniture",
+         "Shiva Tech Furniture (Asian Office Furniture) manufactures and supplies office chairs, modular workstations, tables, sofas and storage for offices, institutions and commercial spaces from New Delhi.",
          body, [], active="about.html")
 
 def products_page():
@@ -569,7 +605,7 @@ def products_page():
       <div class="filter-help">
         <strong>Can’t find a model?</strong>
         Send us the model code or a photo of what you need and we will help.
-        <a class="btn btn--wa btn--sm btn--block" href="{wa("Hello Asian Office Furniture, I am looking for a product that I could not find in the catalogue.")}" target="_blank" rel="noopener">{icon("whatsapp", "icon--fill")}Ask on WhatsApp</a>
+        <a class="btn btn--wa btn--sm btn--block" href="{wa("Hello Asian Office Furniture (Shiva Tech Furniture), I am looking for a product that I could not find in the catalogue.")}" target="_blank" rel="noopener">{icon("whatsapp", "icon--fill")}Ask on WhatsApp</a>
       </div>
     </aside>
     <div class="catalogue__main">
@@ -601,7 +637,7 @@ def products_page():
         <p>Try a different model code or product name, or clear the filters to see all products.</p>
         <div class="empty-state__actions">
           <button class="btn btn--primary" type="button" data-reset>Clear all filters</button>
-          <a class="btn btn--outline" href="{wa("Hello Asian Office Furniture, I need help finding a product.")}" target="_blank" rel="noopener">{icon("whatsapp", "icon--fill")}Ask on WhatsApp</a>
+          <a class="btn btn--outline" href="{wa("Hello Asian Office Furniture (Shiva Tech Furniture), I need help finding a product.")}" target="_blank" rel="noopener">{icon("whatsapp", "icon--fill")}Ask on WhatsApp</a>
         </div>
       </div>
       <div class="load-more" id="load-more" hidden>
@@ -613,7 +649,7 @@ def products_page():
 </section>
 <div class="drawer-backdrop filters-backdrop" data-filters-close></div>
 {cta_band()}'''
-    page("products.html", "Office Furniture Catalogue | Asian Office Furniture",
+    page("products.html", "Office Furniture Catalogue | Shiva Tech Furniture",
          f"Search {N_PRODUCTS}+ office furniture models by name or model code: presidential, executive and mesh chairs, workstations, conference tables, sofas, storage and more.",
          body, ["catalogue.js"], css=("products.css",), active="products.html")
 
@@ -641,7 +677,7 @@ def details_page():
   </div>
 </section>
 {process_section(muted=False)}'''
-    page("product-details.html", "Product Details | Asian Office Furniture",
+    page("product-details.html", "Product Details | Shiva Tech Furniture",
          "Product details, model code and specifications from the Asian Office Furniture catalogue. Add products to your quotation list and request a quote on WhatsApp.",
          body, ["product-details.js"], css=("products.css",), active="products.html", og_type="product")
 
@@ -652,13 +688,13 @@ def steps(active):
         for i, l in enumerate(labels)) + "</ol>"
 
 def cart_page():
-    body = page_hero("My Quotation List", "Review the products you have shortlisted and adjust quantities. Prices are not shown online – our team will send a quotation.",
-                     [("Home", "index.html"), ("My Quotation List", None)], steps(0)) + '''
+    body = page_hero("My Quotation", "Review the products you have shortlisted and adjust quantities. Prices are not shown online – our team will send a quotation.",
+                     [("Home", "index.html"), ("My Quotation", None)], steps(0)) + '''
 <section class="section section--tight">
   <div class="container" id="quote-root" aria-live="polite"></div>
 </section>'''
-    page("cart.html", "My Quotation List | Asian Office Furniture",
-         "Review the office furniture you have shortlisted, adjust quantities and request a quotation from Asian Office Furniture on WhatsApp.",
+    page("cart.html", "My Quotation | Shiva Tech Furniture",
+         "Review the office furniture you have shortlisted, adjust quantities and request a quotation from Asian Office Furniture by Shiva Tech Furniture on WhatsApp.",
          body, ["cart-page.js"], css=("products.css", "cart.css"), noindex=True)
 
 def field(name, label, required=True, typ="text", full=False, ac="", hint="", ph="", extra="", textarea=False, addon=""):
@@ -673,7 +709,7 @@ def field(name, label, required=True, typ="text", full=False, ac="", hint="", ph
 
 def checkout_page():
     body = page_hero("Request a Quotation", "Add your details and we will prepare a WhatsApp message with your complete product list. You review it and press Send.",
-                     [("Home", "index.html"), ("My Quotation List", "cart.html"), ("Request a Quotation", None)], steps(1)) + f'''
+                     [("Home", "index.html"), ("My Quotation", "cart.html"), ("Request a Quotation", None)], steps(1)) + f'''
 <section class="section section--tight">
   <div class="container">
     <div class="quote-empty" id="checkout-empty" hidden>
@@ -711,7 +747,7 @@ def checkout_page():
             {field("requirements", "Your notes", required=False, full=True, ph="e.g. Black fabric for all chairs, workstation laminate in Asian Maple, delivery by month-end", textarea=True, extra='rows="4" maxlength="1500"')}
           </div>
           <button class="btn btn--wa btn--lg btn--block" type="submit" style="margin-top:24px">{icon("whatsapp", "icon--fill")}Send Quotation Request on WhatsApp</button>
-          <p class="consent">{icon("info")}<span>This opens WhatsApp with your request pre-filled. Nothing is sent until you press <strong>Send</strong> in WhatsApp. Your details are only shared with Asian Office Furniture through that message.</span></p>
+          <p class="consent">{icon("info")}<span>This opens WhatsApp with your request pre-filled. Nothing is sent until you press <strong>Send</strong> in WhatsApp. Your details are only shared with Asian Office Furniture by Shiva Tech Furniture through that message.</span></p>
         </div>
       </form>
       <aside class="quote-aside">
@@ -721,7 +757,7 @@ def checkout_page():
     </div>
   </div>
 </section>'''
-    page("checkout.html", "Request a Quotation | Asian Office Furniture",
+    page("checkout.html", "Request a Quotation | Shiva Tech Furniture",
          "Share your contact and delivery details to request a quotation for your selected office furniture on WhatsApp.",
          body, ["checkout.js"], css=("products.css", "cart.css"), noindex=True)
 
@@ -731,8 +767,8 @@ def thanks_page():
 <section class="section section--tight">
   <div class="container thanks" id="thanks-root" aria-live="polite"></div>
 </section>'''
-    page("thank-you.html", "Send Your Quotation Request | Asian Office Furniture",
-         "Your quotation request has been prepared in WhatsApp. Press Send to deliver it to Asian Office Furniture.",
+    page("thank-you.html", "Send Your Quotation Request | Shiva Tech Furniture",
+         "Your quotation request has been prepared in WhatsApp. Press Send to deliver it to Asian Office Furniture by Shiva Tech Furniture.",
          body, ["thank-you.js"], css=("products.css", "cart.css"), noindex=True)
 
 def contact_page():
@@ -743,13 +779,18 @@ def contact_page():
 <section class="section section--tight">
   <div class="container contact-grid">
     <div class="contact-cards">
+      {person_card("person-card--wide")}
       <a class="contact-card" href="{wa()}" target="_blank" rel="noopener">
         <span class="contact-card__icon contact-card__icon--wa">{icon("whatsapp", "icon--fill")}</span>
         <div><h3>WhatsApp</h3><p>{PHONE_DISPLAY}</p><span class="link-arrow">Start a chat{icon("arrow-right")}</span></div>
       </a>
       <a class="contact-card" href="{PHONE_HREF}">
         <span class="contact-card__icon">{icon("phone")}</span>
-        <div><h3>Phone</h3><p>{PHONE_DISPLAY}</p><span class="link-arrow">Call now{icon("arrow-right")}</span></div>
+        <div><h3>Phone</h3><p>{CFG["mobile"]}</p><span class="link-arrow">Call now{icon("arrow-right")}</span></div>
+      </a>
+      <a class="contact-card" href="{SITE}/">
+        <span class="contact-card__icon">{icon("globe")}</span>
+        <div><h3>Website</h3><p>{e(CFG["website"])}</p><span class="link-arrow">Visit website{icon("arrow-right")}</span></div>
       </a>
       <a class="contact-card" href="mailto:{EMAIL}">
         <span class="contact-card__icon">{icon("mail")}</span>
@@ -757,7 +798,7 @@ def contact_page():
       </a>
       <div class="contact-card">
         <span class="contact-card__icon">{icon("map-pin")}</span>
-        <div><h3>Address</h3><address>Asian Office Furniture<br>{"<br>".join(e(l) for l in ADDRESS_LINES)}</address>
+        <div><h3>Address</h3><address>Asian Office Furniture by Shiva Tech Furniture<br>{"<br>".join(e(l) for l in ADDRESS_LINES)}</address>
         <a class="link-arrow" href="{MAPS}" target="_blank" rel="noopener">Find on Google Maps{icon("arrow-right")}</a></div>
       </div>
     </div>
@@ -779,8 +820,8 @@ def contact_page():
   </div>
 </section>
 {cta_band()}'''
-    page("contact.html", "Contact Us | Asian Office Furniture, New Delhi",
-         f"Contact Asian Office Furniture, New Delhi – call or WhatsApp {PHONE_DISPLAY} or email {EMAIL} for office furniture enquiries and quotations.",
+    page("contact.html", "Contact Us | Asian Office Furniture by Shiva Tech Furniture",
+         f"Contact Asian Office Furniture by Shiva Tech Furniture, West Delhi – {PERSON}, {ROLE}. Call or WhatsApp {PHONE_DISPLAY} or email {EMAIL} for office furniture enquiries and quotations.",
          body, ["contact.js"], css=("cart.css",), active="contact.html")
 
 def sitemap():
@@ -789,11 +830,11 @@ def sitemap():
     urls += [(f"product-details.html?id={p['id']}", "0.6") for p in products]
     body = "\n".join(f"  <url><loc>{SITE}/{html.escape(u)}</loc><priority>{pr}</priority></url>" for u, pr in urls)
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<!-- PLACEHOLDER DOMAIN: replace https://YOUR-DOMAIN.com with the live domain -->\n'
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "\n</urlset>\n")
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write("User-agent: *\nAllow: /\nDisallow: /cart.html\nDisallow: /checkout.html\nDisallow: /thank-you.html\n\n"
-                f"# PLACEHOLDER DOMAIN: replace with the live domain\nSitemap: {SITE}/sitemap.xml\n")
+                f"Sitemap: {SITE}/sitemap.xml\n")
     print("sitemap urls", len(urls))
 
 if __name__ == "__main__":
