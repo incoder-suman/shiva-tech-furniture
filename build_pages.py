@@ -24,7 +24,7 @@ BRAND = CFG["brand"]            # Shiva Tech Furniture
 TAGLINE = CFG["tagline"]        # Better Furniture Better Life
 PERSON = CFG["contactPerson"]
 ROLE = CFG["designation"]
-VERSION = "2.0.1"
+VERSION = "3.0.0"
 
 cats = json.load(open(os.path.join(ROOT, "data", "categories.json"), encoding="utf-8"))["categories"]
 products = json.load(open(os.path.join(ROOT, "data", "products.json"), encoding="utf-8"))
@@ -183,6 +183,13 @@ def footer():
                         ["presidential-chairs", "executive", "mesh", "sofa", "modular-workstations", "conference", "storage", "institutional"])
     return f'''<footer class="site-footer">
   <div class="container">
+    <div class="footer__hero">
+      <p class="footer__display">Better Furniture.<br><span>Better Life.</span></p>
+      <div class="footer__hero-cta">
+        <a class="btn btn--light" href="products.html">{icon("grid")}Explore Our Collection</a>
+        <a class="btn btn--ghost-light" href="cart.html">{icon("clipboard")}Request a Quotation</a>
+      </div>
+    </div>
     <div class="footer__grid">
       <div class="footer__brand">
         <a class="brand footer__logo" href="index.html" aria-label="{e(FULL)} – home">{logo(lazy=True)}</a>
@@ -244,7 +251,7 @@ ORG_LD = {
 
 def page(fname, title, desc, body, scripts, css=(), active=None, noindex=False, og_type="website", extra_head=""):
     canonical = f"{SITE}/" + ("" if fname == "index.html" else fname)
-    css_links = "\n".join(f'<link rel="stylesheet" href="css/{c}?v={VERSION}">' for c in ("style.css",) + tuple(css))
+    css_links = "\n".join(f'<link rel="stylesheet" href="css/{c}?v={VERSION}">' for c in ("style.css",) + tuple(css) + ("enhance.css",))
     js = "\n".join(f'<script src="js/{s}?v={VERSION}" defer></script>' for s in scripts)
     robots = '<meta name="robots" content="noindex, follow">' if noindex else '<meta name="robots" content="index, follow">'
     doc = f'''<!DOCTYPE html>
@@ -288,7 +295,9 @@ def page(fname, title, desc, body, scripts, css=(), active=None, noindex=False, 
 <script src="js/cart.js?v={VERSION}" defer></script>
 <script src="js/whatsapp.js?v={VERSION}" defer></script>
 <script src="js/common.js?v={VERSION}" defer></script>
+<script src="js/quickview.js?v={VERSION}" defer></script>
 {js}
+<script src="js/motion.js?v={VERSION}" defer></script>
 </body>
 </html>
 '''
@@ -366,7 +375,7 @@ def process_section(muted=True):
         <p>No account, no online payment. Just choose your products and talk to our team.</p>
       </div>
     </div>
-    <div class="process">{steps}</div>
+    <div class="process"><span class="process__line reveal" aria-hidden="true"></span>{steps}</div>
   </div>
 </section>'''
 
@@ -387,6 +396,7 @@ def home():
     series = ["presidential-chairs", "ceo", "executive", "mesh", "visitor", "cafeteria", "auditorium", "sofa",
               "modular-workstations", "presidential-tables", "conference", "reception", "storage", "metal-storage", "compactor"]
     strip = "".join(f'<a href="{cat_url(s)}">{e(CAT[s]["name"])}</a>' for s in series)
+    strip_dup = "".join(f'<a href="{cat_url(s)}" tabindex="-1">{e(CAT[s]["name"])}</a>' for s in series)
     features = [
         ("layers", "One catalogue, complete spaces", f"{N_PRODUCTS}+ models across {N_SERIES} series – seating, desking, lounge and storage for the whole office."),
         ("ruler", "Clear model codes", "Every product carries its catalogue model code, so quotations and follow-ups stay accurate."),
@@ -395,12 +405,12 @@ def home():
         ("whatsapp", "Direct WhatsApp support", "Talk to our team on WhatsApp for product questions, finishes and delivery."),
         ("shield", "Transparent process", "No hidden steps: you review every detail before you press Send in WhatsApp."),
     ]
-    feats = "".join(f'<article class="feature reveal"><div class="feature__icon">{icon(ic, "icon--fill" if ic == "whatsapp" else "")}</div><h3>{t}</h3><p>{d}</p></article>' for ic, t, d in features)
+    feats = "".join(f'<article class="why-item reveal"><span class="why-item__num">0{i+1}</span><div class="why-item__icon">{icon(ic, "icon--fill" if ic == "whatsapp" else "")}</div><h3>{t}</h3><p>{d}</p></article>' for i, (ic, t, d) in enumerate(features))
     body = f'''<section class="hero">
   <div class="container hero__grid">
     <div class="hero__content">
       <span class="eyebrow">Asian Office Furniture by Shiva Tech Furniture</span>
-      <h1>Better Furniture. <em>Better Life.</em></h1>
+      <h1 class="hero__title"><span class="line"><span>Better Furniture.</span></span> <span class="line"><span><em>Better Life.</em></span></span></h1>
       <p class="hero__sub">Complete Office Furniture Solutions for Modern Workspaces.</p>
       <p class="lead">Explore a wide range of office chairs, executive furniture, workstations, conference tables, storage solutions and more from Asian Office Furniture by Shiva Tech Furniture.</p>
       <div class="hero__actions">
@@ -408,26 +418,26 @@ def home():
         <a class="btn btn--accent btn--lg" href="cart.html">{icon("clipboard")}Request a Quotation</a>
       </div>
       <dl class="hero__facts">
-        <div><dt>{N_PRODUCTS}+</dt><dd>catalogue models with model codes</dd></div>
-        <div><dt>{N_SERIES}</dt><dd>product series from seating to storage</dd></div>
-        <div><dt>3</dt><dd>finish families: laminate, fabric &amp; powder coat</dd></div>
+        <div><dt><span data-countup="{N_PRODUCTS}">{N_PRODUCTS}</span>+</dt><dd>catalogue models with model codes</dd></div>
+        <div><dt><span data-countup="{N_SERIES}">{N_SERIES}</span></dt><dd>product series from seating to storage</dd></div>
+        <div><dt><span data-countup="3">3</span></dt><dd>finish families: laminate, fabric &amp; powder coat</dd></div>
       </dl>
     </div>
     <div class="hero__visual" aria-hidden="true">
       <span class="hero__accent"></span>
-      <figure class="hero__frame hero__frame--main"><img src="assets/images/banners/boardroom.webp" alt="" width="602" height="903" fetchpriority="high"></figure>
-      <figure class="hero__frame hero__frame--side"><img src="assets/images/banners/executive-chair.webp" alt="" width="799" height="675"></figure>
+      <figure class="hero__frame hero__frame--main" data-parallax="-0.05"><img src="assets/images/banners/boardroom.webp" alt="" width="602" height="903" fetchpriority="high"></figure>
+      <figure class="hero__frame hero__frame--side" data-parallax="0.06"><img src="assets/images/banners/executive-chair.webp" alt="" width="799" height="675"></figure>
       <div class="hero__card"><span class="hero__card-icon">{icon("whatsapp", "icon--fill")}</span><div><strong>Quotations on WhatsApp</strong><span>Build your list, send it in one tap</span></div></div>
     </div>
   </div>
 </section>
-<nav class="series-strip" aria-label="Product series"><div class="series-strip__inner">{strip}</div></nav>
+<nav class="series-strip marquee" aria-label="Product series"><div class="marquee__track"><div class="series-strip__inner">{strip}</div><div class="series-strip__inner" aria-hidden="true">{strip_dup}</div></div></nav>
 
 <section class="section" id="about">
   <div class="container split">
     <div class="media-stack reveal">
       <div class="media-stack__main"><img src="assets/images/banners/open-office.webp" alt="Open-plan office with modular workstations and task chairs" width="749" height="1123" loading="lazy"></div>
-      <div class="media-stack__inset"><img src="assets/images/banners/lounge-chairs.webp" alt="Lounge chairs in a reception area" width="702" height="730" loading="lazy"></div>
+      <div class="media-stack__inset" data-parallax="0.05"><img src="assets/images/banners/lounge-chairs.webp" alt="Lounge chairs in a reception area" width="702" height="730" loading="lazy"></div>
       <div class="media-stack__label">{N_SERIES} series<small>One catalogue</small></div>
     </div>
     <div class="reveal">
@@ -472,15 +482,18 @@ def home():
   </div>
 </section>
 
-<section class="section section--muted" id="why-us">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-head__text">
-        <span class="eyebrow">Why choose us</span>
-        <h2>A straightforward way to furnish your workspace</h2>
+<section class="section section--muted why" id="why-us">
+  <div class="container why__grid">
+    <div class="why__intro reveal">
+      <span class="eyebrow">Why choose us</span>
+      <h2>A straightforward way to furnish your workspace</h2>
+      <p class="lead">From a single cabin to a complete floor, we keep the process clear: catalogue model codes, finish options and a quotation prepared for your exact requirement.</p>
+      <div class="why__actions">
+        <a class="btn btn--primary" href="products.html">{icon("grid")}Explore Our Collection</a>
+        <a class="link-arrow" href="about.html">About Shiva Tech Furniture{icon("arrow-right")}</a>
       </div>
     </div>
-    <div class="feature-grid">{feats}</div>
+    <div class="why__list">{feats}</div>
   </div>
 </section>
 
@@ -547,7 +560,7 @@ def about():
     </div>
     <div class="media-stack reveal">
       <div class="media-stack__main"><img src="assets/images/banners/conference-room.webp" alt="Conference room with a large meeting table and executive chairs" width="793" height="1123" loading="lazy"></div>
-      <div class="media-stack__inset"><img src="assets/images/banners/task-chair.webp" alt="Ergonomic office task chair" width="800" height="800" loading="lazy"></div>
+      <div class="media-stack__inset" data-parallax="0.05"><img src="assets/images/banners/task-chair.webp" alt="Ergonomic office task chair" width="800" height="800" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -580,7 +593,7 @@ def about():
     </div>
     <div class="media-stack reveal">
       <div class="media-stack__main"><img src="assets/images/banners/lounge-cabin.webp" alt="Office cabin with lounge seating" width="818" height="1064" loading="lazy"></div>
-      <div class="media-stack__inset"><img src="assets/images/banners/accent-chair.webp" alt="Accent chair for reception and lounge areas" width="792" height="445" loading="lazy"></div>
+      <div class="media-stack__inset" data-parallax="0.05"><img src="assets/images/banners/accent-chair.webp" alt="Accent chair for reception and lounge areas" width="792" height="445" loading="lazy"></div>
     </div>
   </div>
 </section>

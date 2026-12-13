@@ -65,6 +65,7 @@
         '<img src="' + e(p.image) + '" alt="' + e(p.name + " " + p.code) + '" width="' + (p.imageWidth || 600) + '" height="' + (p.imageHeight || 600) + '" ' + lazy + ' decoding="async">' +
       "</a>" +
       (opts.badge ? '<span class="product-card__badge">' + e(opts.badge) + "</span>" : "") +
+      '<button type="button" class="product-card__quick" data-quick-view="' + e(p.id) + '" aria-label="Quick view of ' + e(p.name + " " + p.code) + '">' + AOF.icon("eye") + "<span>Quick view</span></button>" +
       '<span class="product-card__in-list">' + AOF.icon("check", "icon--sm") + "In list</span>" +
       '<div class="product-card__body">' +
         '<span class="product-card__cat">' + e(shortSeries(p.categoryName)) + "</span>" +

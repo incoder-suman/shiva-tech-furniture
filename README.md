@@ -37,6 +37,18 @@ Its path is set once, as `logo` in `js/site-config.js`. The display height is se
 
 The favicons (`favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`) and `apple-touch-icon.png` were made from the same file: the whole logo, uncropped, on a white square. If the logo changes, regenerate them.
 
+## Motion and premium layer (v3)
+
+The approved v2 design is untouched underneath. The enhancement lives in three files, loaded on every page:
+
+- `css/enhance.css`: refinements, hover states, scroll-reveal styles, quick-view dialog, editorial "Why choose us", category showcase, footer tagline band.
+- `js/motion.js`: staggered scroll reveals, card entrances, hero counters, light parallax (desktop only), scroll progress bar, image fade-in.
+- `js/quickview.js`: the "Quick view" product dialog. It uses the same Add-to-Quotation handler as the rest of the site.
+
+Animations use `transform`, `opacity` and `translate` only, with one shared IntersectionObserver and one rAF-throttled scroll handler. With **prefers-reduced-motion** turned on, everything is shown immediately, without movement.
+
+The approved version is tagged in Git as `v2-client-approved`. To compare or roll back: `git checkout v2-client-approved`.
+
 ## Project structure
 
 ```
