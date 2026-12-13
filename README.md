@@ -27,13 +27,15 @@ The site URL (canonical, Open Graph, JSON-LD, sitemap and robots) is `https://ww
 
 ## Logo
 
-The header, mobile menu and footer show the official logo from:
+The official logo is one file, used everywhere (desktop and mobile header, mobile menu, footer, search-engine data):
 
 ```
-assets/images/logo/shiva-tech-furniture-logo.png
+assets/images/logo/logo.png   (500 × 250, transparent PNG)
 ```
 
-Put the client's original logo file there, unchanged (a transparent PNG is best). It is shown at its own proportions, about 56px high in the header. Until the file exists, a plain text name ("SHIVA TECH FURNITURE") is shown in its place. To use a different file name or format, change `logo` in `js/site-config.js` and rebuild.
+Its path is set once, as `logo` in `js/site-config.js`. The display height is set in `css/style.css` (`.brand__logo`): 64px in the desktop header, 48px on phones, 80px in the footer. The width follows automatically, so it is never stretched. In the dark footer it sits on a white panel, because the lettering is black on a transparent background.
+
+The favicons (`favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`) and `apple-touch-icon.png` were made from the same file: the whole logo, uncropped, on a white square. If the logo changes, regenerate them.
 
 ## Project structure
 

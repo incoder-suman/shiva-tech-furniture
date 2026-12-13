@@ -34,5 +34,5 @@ window.AOF_CONFIG = {
   "postalCode": "110041",
   "website": "www.shivatechfurniture.in",
   "siteUrl": "https://www.shivatechfurniture.in",
-  "logo": "assets/images/logo/shiva-tech-furniture-logo.png"
+  "logo": "assets/images/logo/logo.png"
 };

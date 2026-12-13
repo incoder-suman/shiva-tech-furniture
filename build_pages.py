@@ -18,12 +18,13 @@ ADDRESS_LINES = CFG["addressLines"]
 ADDRESS = " ".join(ADDRESS_LINES)
 MAPS = "https://www.google.com/maps/search/?api=1&query=" + quote(f'{CFG["streetAddress"]}, {CFG["locality"]}, {CFG["city"]} {CFG["postalCode"]}')
 LOGO = CFG["logo"]
+LOGO_W, LOGO_H = 500, 250   # intrinsic size of the logo file (reserves space; CSS sets the display height)
 FULL = CFG["fullName"]          # Asian Office Furniture by Shiva Tech Furniture
 BRAND = CFG["brand"]            # Shiva Tech Furniture
 TAGLINE = CFG["tagline"]        # Better Furniture Better Life
 PERSON = CFG["contactPerson"]
 ROLE = CFG["designation"]
-VERSION = "2.0.0"
+VERSION = "2.0.1"
 
 cats = json.load(open(os.path.join(ROOT, "data", "categories.json"), encoding="utf-8"))["categories"]
 products = json.load(open(os.path.join(ROOT, "data", "products.json"), encoding="utf-8"))
@@ -115,12 +116,10 @@ def mega():
             f'<a class="link-arrow" href="products.html">View all {N_PRODUCTS}+ products{icon("arrow-right")}</a></div>')
     return f'<div class="mega" id="mega-products">{html_cols}{feat}</div>'
 
-def logo(cls="", lazy=False):
-    """Official logo as an image. If the file is missing, a plain text name is shown instead."""
-    return (f'<img class="brand__logo" src="{LOGO}" alt="{e(FULL)}" height="56"{" loading=lazy" if lazy else ""} '
-            f'onerror="this.parentNode.classList.add(\'brand--text\')">'
-            f'<span class="brand__fallback" aria-hidden="true"><span class="brand__name">SHIVA TECH <span>FURNITURE</span></span>'
-            f'<span class="brand__tag">Asian Office Furniture</span></span>')
+def logo(lazy=False):
+    """The official logo (one file, set in js/site-config.js), shown at its own 2:1 proportions."""
+    return (f'<img class="brand__logo" src="{LOGO}" alt="{e(FULL)}" width="{LOGO_W}" height="{LOGO_H}"'
+            f'{" loading=lazy" if lazy else ""} decoding="async">')
 
 NAV = [("index.html", "Home"), ("about.html", "About Us"), ("products.html", "Products"),
        ("index.html#categories", "Categories"), ("contact.html", "Contact")]

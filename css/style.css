@@ -181,11 +181,6 @@ ul { margin: 0; padding: 0; }
 
 .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink-900); flex: none; }
 .brand:hover { color: var(--ink-900); }
-.brand__mark { width: 46px; height: 46px; object-fit: contain; }
-.brand__text { display: flex; flex-direction: column; line-height: 1.05; }
-.brand__name { font-family: var(--font-head); font-weight: 800; font-size: 1.12rem; letter-spacing: .02em; color: var(--blue-700); }
-.brand__name span { color: var(--pink-600); }
-.brand__tag { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-400); margin-top: 4px; font-weight: 600; }
 
 .nav { margin-left: auto; }
 .nav__list { display: flex; align-items: center; gap: 4px; list-style: none; }
@@ -451,7 +446,6 @@ body.no-scroll { overflow: hidden; }
 /* ---------- Footer ---------- */
 .site-footer { background: var(--ink-900); color: #a8a8a8; font-size: .93rem; }
 .footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr 1.4fr; gap: 40px; padding: clamp(56px, 7vw, 80px) 0 48px; }
-.footer__brand .brand__name { color: #fff; }
 .footer__brand p { margin: 18px 0 22px; max-width: 340px; }
 .footer__title { font-family: var(--font-head); color: #fff; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 18px; font-weight: 800; }
 .footer__list { list-style: none; display: grid; gap: 10px; }
@@ -554,9 +548,6 @@ body.no-scroll { overflow: hidden; }
 @media (max-width: 768px) {
   body { font-size: 15.5px; }
   .topbar { display: none; }
-  .brand__mark { width: 40px; height: 40px; }
-  .brand__name { font-size: 1rem; }
-  .brand__tag { font-size: .6rem; letter-spacing: .12em; }
   .quote-link__label, .header__wa { display: none; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .product-card__body { padding: 12px 12px 4px; }
@@ -588,7 +579,6 @@ body.no-scroll { overflow: hidden; }
 }
 @media (max-width: 420px) {
   .process { grid-template-columns: 1fr; }
-  .brand__tag { display: none; }
   .hero__facts { gap: 18px; }
   .hero__actions .btn { width: 100%; }
 }
@@ -606,15 +596,9 @@ body.no-scroll { overflow: hidden; }
 @media (max-width: 1180px) { .header__wa { padding: 0 12px; } }
 @media (max-width: 480px) {
   .header__inner { gap: 8px; }
-  .brand { gap: 8px; min-width: 0; flex: 1 1 auto; }
-  .brand__mark { width: 34px; height: 34px; }
-  .brand__name { font-size: .86rem; letter-spacing: 0; white-space: nowrap; }
   .header__actions { gap: 8px; }
   .quote-link { padding: 0 10px; gap: 6px; height: 42px; }
   .menu-toggle { width: 42px; height: 42px; }
-}
-@media (max-width: 360px) {
-  .brand__name { font-size: .78rem; }
 }
 .nav__link { white-space: nowrap; }
 .hero__card .hero__card-icon { display: inline-flex; margin: 0; }
@@ -627,18 +611,12 @@ body.no-scroll { overflow: hidden; }
    Brand identity — Asian Office Furniture by Shiva Tech Furniture
    Blue  #1290D3 · Pink #B1557E · Dark #171717 · Light #F7F8FA
    ========================================================================== */
-:root { --header-h: 80px; }
+:root { --header-h: 88px; }
 
-/* Logo (official image). If the file is missing, .brand--text shows a plain text name. */
-.brand { gap: 0; }
-.brand__logo { display: block; height: 56px; width: auto; max-width: 240px; object-fit: contain; }
-.brand__fallback { display: none; flex-direction: column; line-height: 1.05; }
-.brand--text .brand__logo { display: none; }
-.brand--text .brand__fallback { display: flex; }
-.brand__fallback .brand__name { color: var(--ink-900); letter-spacing: .04em; }
-.brand__fallback .brand__name span { color: var(--pink-600); }
-.brand__fallback .brand__tag { color: var(--blue-700); }
-.drawer__head .brand__logo { height: 46px; max-width: 200px; }
+/* Official logo (assets/images/logo/logo.png, 2:1). Height-driven so it is never stretched. */
+.brand { gap: 0; padding: 4px 0; }
+.brand__logo { display: block; height: 76px; width: auto; max-width: none; aspect-ratio: 2 / 1; object-fit: contain; }
+.drawer__head .brand__logo { height: 58px; }
 
 /* Header & navigation: blue for interaction, pink only for the count badge */
 .nav__link::after { background: var(--blue-500); }
@@ -678,8 +656,8 @@ body.no-scroll { overflow: hidden; }
 
 /* Footer */
 .site-footer { border-top: 4px solid; border-image: linear-gradient(90deg, var(--blue-500) 50%, var(--pink-600) 50%) 1; }
-.footer__logo { display: inline-flex; background: #fff; padding: 10px 14px; border-radius: var(--radius-lg); }
-.footer__logo .brand__logo { height: 64px; max-width: 230px; }
+.footer__logo { display: inline-flex; background: #fff; padding: 8px 12px; border-radius: var(--radius-lg); } /* white plate: the lettering is black on a transparent panel */
+.footer__logo .brand__logo { height: 96px; }
 .footer__brand .footer__name { font-family: var(--font-head); font-weight: 800; color: #fff; letter-spacing: .08em; font-size: 1.05rem; margin: 22px 0 2px; }
 .footer__brand .footer__sub { color: #5cb8ea; font-weight: 600; margin: 0 0 10px; }
 .footer__brand .footer__tagline { font-family: var(--font-head); font-style: italic; color: #e9b3cb; font-weight: 600; margin: 0 0 14px; }
@@ -705,15 +683,15 @@ body.no-scroll { overflow: hidden; }
 .drawer__contact strong { color: var(--ink-900); font-family: var(--font-head); }
 
 @media (max-width: 1180px) {
-  .brand__logo { height: 50px; max-width: 200px; }
+  .brand__logo { height: 68px; }
   .header__inner { gap: 18px; }
 }
 @media (max-width: 1024px) {
-  :root { --header-h: 70px; }
-  .brand__logo { height: 48px; }
+  :root { --header-h: 72px; }
+  .brand__logo { height: 58px; }
 }
 @media (max-width: 480px) {
   .brand { min-width: 0; flex: 0 1 auto; }
-  .brand__logo { height: 42px; max-width: 160px; }
+  .brand__logo { height: 54px; }
   .header__actions { margin-left: auto; }
 }
