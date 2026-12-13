@@ -228,6 +228,7 @@ def footer():
     <div class="footer__bottom">
       <span>© <span data-year>2026</span> Asian Office Furniture by Shiva Tech Furniture. All rights reserved.</span>
       <span>Prices are shared on request · No online payments</span>
+      <span class="footer__credit">Powered by <a href="https://www.webincoder.com" target="_blank" rel="noopener">Webincoder</a></span>
     </div>
   </div>
 </footer>
